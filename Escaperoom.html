@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>ICT Escape Room</title>
+  <style>
+    body {
+      background-color: #0d0d0d;
+      color: #33ff33;
+      font-family: 'Courier New', monospace;
+      padding: 30px;
+    }
+    h1, h2 {
+      text-align: center;
+      color: #00ff00;
+    }
+    #timer {
+      text-align: center;
+      font-size: 20px;
+      color: #ff3333;
+      margin-bottom: 30px;
+    }
+    .vraag, #taak2, #taak3, #codeResultaat, #codeEinde {
+      background-color: #111;
+      border: 1px solid #33ff33;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 10px;
+      box-shadow: 0 0 8px #00ff00;
+      display: none;
+    }
+    .vraag.visible {
+      display: block;
+    }
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    li {
+      padding: 6px;
+      border: 1px solid #33ff33;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 6px 0;
+    }
+    li:hover { background-color: #003300; }
+    li.correct { background-color: #00cc00; color: black; font-weight: bold; }
+    li.fout { background-color: #cc0000; color: white; }
+    .hint-btn {
+      background-color: #222;
+      color: #00ff00;
+      border: 1px solid #33ff33;
+      padding: 4px 10px;
+      margin-left: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 5px;
+    }
+    .hint { display: none; color: #88ff88; font-style: italic; margin-top: 10px; }
+    .hint.visible { display: block; }
+  </style>
+</head>
+<body>
+  <h1>💻 ICT Escape Room</h1>
+  <div id="timer">⏳ Tijd over: 5:00</div>
+  <p><strong>Let op:</strong> Elke fout antwoord kost je <span style="color:red">-20 seconden</span>. Elke hint kost je <span style="color:orange">-10 seconden</span>.</p>
+
+  <div class="vraag visible" data-vraag="1">
+    <strong>1. Wat is het doel van de <code>return</code>-instructie in een Python-functie?</strong>
+    <button class="hint-btn" onclick="toonHint(1)">?</button>
+    <ul>
+      <li onclick="controleerAntwoord(1, 'A', this)">A. Om een foutmelding te genereren</li>
+      <li onclick="controleerAntwoord(1, 'B', this)">B. Om een functie te stoppen zonder iets terug te geven</li>
+      <li onclick="controleerAntwoord(1, 'C', this)">C. Om een waarde terug te geven aan de plek waar de functie werd aangeroepen</li>
+      <li onclick="controleerAntwoord(1, 'D', this)">D. Om een variabele aan te maken</li>
+    </ul>
+    <div id="hint1" class="hint"></div>
+  </div>
+
+  <div class="vraag" data-vraag="2">
+    <strong>2. Wat betekent de afkorting "HTML"?</strong>
+    <button class="hint-btn" onclick="toonHint(2)">?</button>
+    <ul>
+      <li onclick="controleerAntwoord(2, 'A', this)">A. HighText Machine Language</li>
+      <li onclick="controleerAntwoord(2, 'B', this)">B. HyperText Markup Language</li>
+      <li onclick="controleerAntwoord(2, 'C', this)">C. HyperTransfer Main Link</li>
+      <li onclick="controleerAntwoord(2, 'D', this)">D. Home Tool Markup Language</li>
+    </ul>
+    <div id="hint2" class="hint"></div>
+  </div>
+
+  <div class="vraag" data-vraag="3">
+    <strong>3. Welke van deze hoort bij een programmeertaal?</strong>
+    <button class="hint-btn" onclick="toonHint(3)">?</button>
+    <ul>
+      <li onclick="controleerAntwoord(3, 'A', this)">A. HTTP</li>
+      <li onclick="controleerAntwoord(3, 'B', this)">B. CSS</li>
+      <li onclick="controleerAntwoord(3, 'C', this)">C. Python</li>
+      <li onclick="controleerAntwoord(3, 'D', this)">D. FTP</li>
+    </ul>
+    <div id="hint3" class="hint"></div>
+  </div>
+
+  <div class="vraag" data-vraag="4">
+    <strong>4. Wat doet een switch in een netwerk?</strong>
+    <button class="hint-btn" onclick="toonHint(4)">?</button>
+    <ul>
+      <li onclick="controleerAntwoord(4, 'A', this)">A. Verbindt netwerken met elkaar</li>
+      <li onclick="controleerAntwoord(4, 'B', this)">B. Stopt het netwerkverkeer</li>
+      <li onclick="controleerAntwoord(4, 'C', this)">C. Verbindt apparaten binnen één netwerk</li>
+      <li onclick="controleerAntwoord(4, 'D', this)">D. Verandert IP-adressen</li>
+    </ul>
+    <div id="hint4" class="hint"></div>
+  </div>
+
+  <div class="vraag" data-vraag="5">
+    <strong>5. Wat is een poortnummer in netwerken?</strong>
+    <button class="hint-btn" onclick="toonHint(5)">?</button>
+    <ul>
+      <li onclick="controleerAntwoord(5, 'A', this)">A. Een fysieke ingang op de router</li>
+      <li onclick="controleerAntwoord(5, 'B', this)">B. Een netwerkadres van een apparaat</li>
+      <li onclick="controleerAntwoord(5, 'C', this)">C. Een identificatie voor netwerkdiensten</li>
+      <li onclick="controleerAntwoord(5, 'D', this)">D. Een wachtwoord om toegang te krijgen</li>
+    </ul>
+    <div id="hint5" class="hint"></div>
+  </div>
+
+  </body>
+
+  <div id="codeResultaat">
+    ✅ Alle vragen correct!<br>
+    Je volgende taak is om de QR code te vinden ergens in de kamer.<br>
+    🧠 Hier is je eerste codefragment:
+    <pre>
+import RPi.GPIO as GPIO
+import time
+    </pre>
+    <button id="Taak2" onclick="Taak2()">➡️ Ga naar Taak 2</button>
+  </div>
+
+  <div id="taak2">
+  <h2>🔍 Taak 2 – Zoek de QR-code</h2>
+  <p>Zoek in de ruimte een QR-code en scan deze om het volgende codefragment te vinden.</p>
+  <p>Voer nu het wachtwoord in dat bij de QR-code hoort om verder te gaan.</p>
+  <input type="text" id="wachtwoordTaak2" placeholder="Wachtwoord invoeren">
+  <button onclick="controleerWachtwoord()">➡️ Ga naar Taak 3</button>
+  <div id="foutmeldingWachtwoord" style="color: red; margin-top: 10px;"></div>
+</div>
+
+
+  <div id="taak3">
+    <h2>🧠 Taak 3 – Los het raadsel op</h2>
+    <p>Je ziet deze code op een briefje: <strong>2, 4, 8, 16, ?</strong></p>
+    <input type="number" id="antwoordTaak3" placeholder="Voer je antwoord in">
+    <button onclick="controleerTaak3()">Controleer</button>
+    <div id="taak3Feedback"></div>
+  </div>
+
+  <div id="codeEinde">
+    ✅ Goed gedaan! Hier is het laatste deel van de code om het lampje te laten branden:
+    <pre>
+
+GPIO.output(18, GPIO.HIGH)
+time.sleep(2)
+GPIO.output(18, GPIO.LOW)
+
+GPIO.cleanup()
+    </pre>
+  </div>
+
+  <script>
+    let tijd = 300; 
+let timerInterval = setInterval(() => {
+  tijd--;
+
+  const minuten = Math.floor(tijd / 60);
+  const seconden = tijd % 60;
+  document.getElementById("timer").innerText = `⏳ Tijd over: ${minuten}:${seconden.toString().padStart(2, '0')}`;
+
+  if (tijd <= 0) {
+    clearInterval(timerInterval);
+    quizMislukt();
+  }
+}, 1000);
+
+// Functie die wordt aangeroepen als de tijd op is
+function quizMislukt() {
+  document.querySelectorAll(".vraag").forEach(v => v.style.display = "none");
+  document.getElementById("verlorenScherm").style.display = "block";
+}
+
+
+    const hints = {
+      1: "Een functie kan iets terugsturen naar de plek waar je hem aanroept.",
+      2: "Denk aan websites: het is een opmaaktaal.",
+      3: "Dit is een populaire taal voor beginners én experts.",
+      4: "Het zorgt voor communicatie tussen apparaten in hetzelfde netwerk.",
+      5: "Denk aan poorten zoals 80 voor websites."
+    };
+
+    function updateTimer() {
+      const min = Math.floor(tijd / 60);
+      const sec = tijd % 60;
+      document.getElementById("timer").textContent = `⏳ Tijd over: ${min}:${sec < 10 ? "0" + sec : sec}`;
+    }
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        tijd--;
+        updateTimer();
+        if (tijd <= 0) {
+          clearInterval(timerInterval);
+          alert("⏱️ Tijd is op!");
+        }
+      }, 1000);
+    }
+
+    function toonHint(nr) {
+      const hintEl = document.getElementById("hint" + nr);
+      if (!hintEl.classList.contains("visible")) {
+        tijd -= 10;
+        updateTimer();
+        hintEl.textContent = hints[nr];
+        hintEl.classList.add("visible");
+      }
+    }
+
+    function controleerAntwoord(vraagNr, keuze, el) {
+      const juiste = {1:'C',2:'B',3:'C',4:'C',5:'C'};
+      if (keuze === juiste[vraagNr]) {
+        el.classList.add("correct");
+        setTimeout(() => {
+          document.querySelector(`[data-vraag="${vraagNr}"]`).classList.remove("visible");
+          const volgende = document.querySelector(`[data-vraag="${vraagNr + 1}"]`);
+          if (volgende) volgende.classList.add("visible");
+          else {
+            clearInterval(timerInterval);
+            document.getElementById("codeResultaat").style.display = "block";
+          }
+        }, 1000);
+      } else {
+        el.classList.add("fout");
+        tijd -= 20;
+        updateTimer();
+      }
+    }
+
+    function Taak2() {
+      document.getElementById("codeResultaat").style.display = "none";
+      document.getElementById("taak2").style.display = "block";
+    }
+
+    function toonTaak3() {
+      document.getElementById("taak2").style.display = "none";
+      document.getElementById("taak3").style.display = "block";
+      
+    }
+
+    function controleerTaak3() {
+      const antw = parseInt(document.getElementById("antwoordTaak3").value);
+      const feedback = document.getElementById("taak3Feedback");
+      if (antw === 32) {
+        feedback.textContent = "✅ Correct!";
+        document.getElementById("codeEinde").style.display = "block";
+        clearInterval(timerTaak3);
+      } else {
+        feedback.textContent = "❌ Fout, probeer opnieuw.";
+      }
+    }
+
+
+
+    function controleerWachtwoord() {
+  const invoer = document.getElementById("wachtwoordTaak2").value.trim().toLowerCase();
+  const foutmelding = document.getElementById("foutmeldingWachtwoord");
+
+  if (invoer === "licht") { // ← pas dit aan!
+    document.getElementById("taak2").style.display = "none";
+    document.getElementById("taak3").style.display = "block";
+    startTaak3Timer();
+  } else {
+    foutmelding.textContent = "❌ Verkeerd wachtwoord. Probeer opnieuw.";
+  }
+}
+
+
+
+    window.onload = startTimer;
+  </script>
+  <div id="verlorenScherm" style="display:none; text-align: center; margin-top: 50px;">
+  <h2 style="color: red;">⛔ Je hebt het niet gehaald...</h2>
+  <p>De tijd is op. Probeer het opnieuw!</p>
+  <button onclick="location.reload()" style="padding: 10px 20px; font-size: 16px;">🔁 Probeer opnieuw</button>
+</div>
+
+</body>
+</html>
+
+
+ 
+  
+
+
+
+
+
+
+
+
